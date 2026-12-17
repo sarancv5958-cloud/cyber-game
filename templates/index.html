@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b"><title>CyberQuest X — Cybersecurity Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<div id="toast" class="toast"></div>
+<main id="authView" class="auth-shell">
+  <section class="auth-brand">
+    <div class="brand"><span class="brand-mark">⌁</span> CYBERQUEST <b>X</b></div>
+    <div class="hero-copy"><span class="eyebrow">THE CYBER DEFENSE ARENA</span><h1>Think like a<br><em>defender.</em></h1><p>Train your instincts. Outsmart digital threats. Build real-world cyber awareness through interactive missions.</p>
+      <div class="hero-stats"><div><strong>07</strong><small>GAME MODES</small></div><div><strong>∞</strong><small>WAYS TO LEARN</small></div><div><strong>01</strong><small>MISSION: STAY SAFE</small></div></div>
+    </div>
+    <div class="auth-foot">● SYSTEM ONLINE <span>EDUCATIONAL SIMULATION</span></div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="mobile-brand brand"><span class="brand-mark">⌁</span> CYBERQUEST <b>X</b></div>
+      <div class="tabs"><button class="tab active" data-tab="login">LOGIN</button><button class="tab" data-tab="signup">CREATE ACCOUNT</button></div>
+      <div id="loginForm" class="form-view"><span class="eyebrow">WELCOME BACK, AGENT</span><h2>Enter the arena.</h2><p class="muted">Your next mission is waiting.</p>
+        <label>Username or email</label><input id="loginIdentity" autocomplete="username" placeholder="agent@domain.com">
+        <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
+        <button id="loginBtn" class="primary full">Access dashboard <span>↗</span></button>
+      </div>
+      <div id="signupForm" class="form-view hidden"><span class="eyebrow">JOIN THE NETWORK</span><h2>Create your agent ID.</h2><p class="muted">Start your cybersecurity training journey.</p>
+        <label>Username</label><input id="signupUsername" autocomplete="username" placeholder="3–32 characters">
+        <label>Email address</label><input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <label>Password</label><input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 10 characters">
+        <button id="signupBtn" class="primary full">Create account <span>↗</span></button>
+      </div>
+      <p id="authMessage" class="message"></p><p class="legal">By continuing, you agree to use this platform for ethical learning only.</p>
+    </div>
+  </section>
+</main>
+
+<div id="appView" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">⌁</span> CYBERQUEST <b>X</b></div>
+    <div class="agent-tag"><span class="online-dot"></span> AGENT CONSOLE</div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><span>◫</span> Overview</button>
+      <button class="nav-item" data-page="games"><span>⌘</span> Game modes</button>
+      <button class="nav-item" data-page="leaderboard"><span>♜</span> Leaderboard</button>
+      <button class="nav-item" data-page="teams"><span>♧</span> Team arena</button>
+      <button class="nav-item" data-page="tools"><span>⌬</span> Security lab</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-profile"><div class="avatar">A</div><div><strong id="sideUsername">Agent</strong><small>CYBER DEFENDER</small></div></div><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+  </aside>
+  <section class="main-area">
+    <header class="topbar"><div><span class="eyebrow">CYBERSECURITY TRAINING NETWORK</span><div class="top-title">Mission control <span class="live-pill">● LIVE</span></div></div><div class="top-right"><div class="top-xp">✧ <b id="topXp">0 XP</b></div><div class="avatar small">A</div></div></header>
+    <div class="content">
+      <section id="dashboardPage" class="page">
+        <div class="welcome-row"><div><span class="eyebrow">YOUR TRAINING STATUS</span><h1>Welcome back, <span id="welcomeName">Agent</span>.</h1><p class="muted">Every smart decision makes the network safer.</p></div><div class="date-chip">◷ <span id="todayLabel"></span></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">✧</div><span>TOTAL EXPERIENCE</span><strong id="statXp">0 <small>XP</small></strong><div class="progress"><i id="xpProgress"></i></div><small id="nextLevel">250 XP to next level</small></article>
+          <article class="stat-card"><div class="stat-icon cyan">⬡</div><span>CURRENT LEVEL</span><strong id="statLevel">01</strong><small>Keep learning to rank up</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><span>MISSIONS COMPLETED</span><strong id="statCompleted">0</strong><small>Challenges successfully attempted</small></article>
+          <article class="stat-card"><div class="stat-icon orange">♨</div><span>DAY STREAK</span><strong id="statStreak">0 <small>days</small></strong><small>Build a daily learning habit</small></article>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">SELECT YOUR TRAINING</span><h2>Choose a mission</h2></div><button class="text-btn" data-goto="games">All game modes ↗</button></div>
+        <div id="featuredGames" class="game-grid"></div>
+        <div class="lower-grid"><article class="panel"><div class="panel-head"><div><span class="eyebrow">YOUR MILESTONES</span><h3>Achievements</h3></div><span class="panel-symbol">✧</span></div><div id="achievements" class="achievement-list"><p class="muted">Complete missions to unlock achievements.</p></div></article>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">GLOBAL RANKING</span><h3>Top defenders</h3></div><button class="text-btn" data-goto="leaderboard">View all ↗</button></div><div id="miniLeaderboard"></div></article></div>
+      </section>
+      <section id="gamesPage" class="page hidden"><div class="page-heading"><span class="eyebrow">TRAINING MODULES</span><h1>Game modes</h1><p class="muted">Seven ways to sharpen your security instincts.</p></div><div id="allGames" class="game-grid"></div></section>
+      <section id="leaderboardPage" class="page hidden"><div class="page-heading"><span class="eyebrow">GLOBAL COMPETITION</span><h1>Leaderboard</h1><p class="muted">Earn XP and climb the defender rankings.</p></div><div class="panel table-panel"><div class="table-title">◈ Top agents <span>UPDATED LIVE ON REQUEST</span></div><div id="leaderboardTable"></div></div></section>
+      <section id="teamsPage" class="page hidden"><div class="page-heading"><span class="eyebrow">SQUAD OPERATIONS</span><h1>Team arena</h1><p class="muted">Create a squad or join teammates with an invite code.</p></div><div class="team-grid"><div class="panel"><span class="eyebrow">YOUR SQUAD</span><h3 id="teamName">No team joined</h3><p class="muted" id="teamInfo">Create a team or enter an invite code to compete together.</p><div class="team-actions"><input id="teamCreateName" placeholder="New team name"><button id="createTeamBtn" class="primary">Create team</button></div><div class="team-actions"><input id="teamInvite" placeholder="8-character invite code"><button id="joinTeamBtn" class="secondary">Join team</button></div><p id="teamMessage" class="message"></p></div><div class="panel"><span class="eyebrow">SQUAD RANKINGS</span><h3>Team leaderboard</h3><div id="teamLeaderboard"></div></div></div></section>
+      <section id="toolsPage" class="page hidden"><div class="page-heading"><span class="eyebrow">DEFENDER TOOLKIT</span><h1>Security lab</h1><p class="muted">Practice safer habits with privacy-conscious tools.</p></div><div class="tool-grid"><article class="panel"><div class="tool-icon">⌁</div><h3>Password strength tester</h3><p class="muted">Evaluate locally in your browser. Your password is not sent to our server.</p><input id="passwordTest" type="password" placeholder="Test a sample password"><div class="strength-track"><i id="strengthBar"></i></div><strong id="strengthLabel">Not tested</strong><ul id="passwordTips"><li>Use 14+ characters</li><li>Use unique passwords or a password manager</li><li>Prefer passkeys or MFA where available</li></ul><button id="breachBtn" class="secondary">Check breach exposure (optional)</button><p id="breachResult" class="message"></p></article><article class="panel"><div class="tool-icon">◎</div><h3>URL reputation check</h3><p class="muted">Submit a URL to VirusTotal if the administrator has configured an API key. The URL is not opened by this app.</p><input id="urlInput" type="url" placeholder="https://example.com"><button id="scanUrlBtn" class="secondary">Submit URL for analysis</button><p id="urlResult" class="message"></p><p class="fine-print">External scanning shares the submitted URL with VirusTotal. Do not submit private or confidential links.</p></article></div></section>
+      <section id="gamePage" class="page hidden"><button id="backGames" class="text-btn">← Back to game modes</button><div class="game-top"><span class="eyebrow" id="gameEyebrow">MISSION</span><span class="difficulty" id="gameDifficulty">BEGINNER</span></div><h1 id="gameTitle">Challenge</h1><div class="quiz-progress"><i id="quizProgress"></i></div><div class="quiz-meta"><span id="questionCount">CHALLENGE 1</span><span id="modeXp">XP REWARDS</span></div><article class="quiz-card"><div class="question-number" id="questionNumber">01</div><h2 id="questionText"></h2><div id="answerChoices" class="answer-list"></div><div id="feedback" class="feedback hidden"></div><button id="nextQuestion" class="primary full hidden">Continue mission →</button></article></section>
+    </div>
+    <footer>CYBERQUEST X <span>LEARN • PRACTICE • DEFEND</span><span>SAFE SIMULATION ENVIRONMENT</span></footer>
+  </section>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
